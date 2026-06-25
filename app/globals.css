@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Fonts (wired to next/font variables set on <html> in layout.tsx) */
+  --font-display: var(--font-playfair), serif;
+  --font-sans: var(--font-inter), sans-serif;
+
+  /* Colors — design tokens from README.md */
+  --color-navy-deep: #1a0a2e;
+  --color-navy-dark: #130720;
+  --color-navy-hover: #2d1550;
+  --color-gold: #c9a96e;
+  --color-gold-light: #e8c97a;
+  --color-gold-hover: #dbb87d;
+  --color-bg-app: #f8f7f5;
+  --color-bg-card: #ffffff;
+  --color-bg-bottom-card: #faf9f7;
+  --color-bg-locked: #f3f1ee;
+  --color-bg-special: #fff0f1;
+  --color-text-primary: #1a1412;
+  --color-text-secondary: #7a7570;
+  --color-text-tertiary: #a09b95;
+  --color-text-muted: #b8b2ad;
+  --color-green-live: #22c55e;
+  --color-green-live-text: #4ade80;
+  --color-green-revealed-bg: #f0fdf4;
+  --color-green-revealed-text: #15803d;
+  --color-red-special: #e11d48;
+  --color-bg-body: #0e0e0e;
+
+  /* Radii */
+  --radius-card-lg: 20px;
+  --radius-card-md: 16px;
+  --radius-btn: 14px;
+  --radius-input: 12px;
+  --radius-pill: 100px;
+  --radius-organizer-btn: 10px;
+
+  /* Shadows */
+  --shadow-card-revealed: 0 2px 18px rgba(0, 0, 0, 0.07);
+  --shadow-card-wish: 0 2px 14px rgba(0, 0, 0, 0.06);
+  --shadow-header-sticky: 0 3px 24px rgba(0, 0, 0, 0.18);
+  --shadow-bottom-card: 0 -28px 60px rgba(0, 0, 0, 0.45);
+  --shadow-btn-reveal: 0 6px 24px rgba(201, 169, 110, 0.38);
+  --shadow-emoji-active: 0 3px 12px rgba(201, 169, 110, 0.22);
+
+  /* Animations */
+  --animate-fade-slide-up: fadeSlideUp 0.9s ease both;
+  --animate-fade-slide-up-fast: fadeSlideUp 0.45s ease both;
+  --animate-bounce-mem: bounceMem 1.3s ease-in-out infinite;
+  --animate-pulse-dot: pulseDot 1.5s infinite;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg-body);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-115vh) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bounceMem {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-18px) scale(1.07);
+  }
+  65% {
+    transform: translateY(-7px) scale(1.02);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

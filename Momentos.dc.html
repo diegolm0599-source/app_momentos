@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 0.55; }
+      100% { transform: translateY(-115vh) rotate(320deg); opacity: 0; }
+    }
+    @keyframes bounceMem {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45%      { transform: translateY(-18px) scale(1.07); }
+      65%      { transform: translateY(-7px) scale(1.02); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmerBar {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: #0e0e0e; display: flex; justify-content: center; min-height: 100vh; }
+    input, textarea { -webkit-appearance: none; appearance: none; }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #c9a96e !important;
+      box-shadow: 0 0 0 3px rgba(201,169,110,0.14) !important;
+    }
+    ::-webkit-scrollbar { width: 0; }
+  </style>
+</helmet>
+
+<div style="max-width:380px; width:100%; margin:0 auto; font-family:'Inter',sans-serif;">
+
+  <!-- ════════════════ BIENVENIDA ════════════════ -->
+  <sc-if value="{{ isWelcome }}" hint-placeholder-val="{{ true }}">
+    <div style="min-height:100vh; background:linear-gradient(170deg,#1f0d38 0%,#1a0a2e 55%,#130720 100%); position:relative; overflow:hidden; display:flex; flex-direction:column;">
+
+      <!-- Partículas flotantes -->
+      <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
+        <div style="position:absolute;left:3%;width:3px;height:3px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 5s 0s infinite;opacity:.7;"></div>
+        <div style="position:absolute;left:10%;width:2px;height:2px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 4s .5s infinite;opacity:.5;"></div>
+        <div style="position:absolute;left:18%;width:4px;height:4px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 6.2s 1.2s infinite;opacity:.6;"></div>
+        <div style="position:absolute;left:25%;width:2px;height:2px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 4.5s .8s infinite;opacity:.4;"></div>
+        <div style="position:absolute;left:33%;width:3px;height:3px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 5.5s 2s infinite;opacity:.7;"></div>
+        <div style="position:absolute;left:41%;width:5px;height:5px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 7s .3s infinite;opacity:.22;"></div>
+        <div style="position:absolute;left:48%;width:2px;height:2px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 4s 1.7s infinite;opacity:.6;"></div>
+        <div style="position:absolute;left:56%;width:3px;height:3px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 5.1s .9s infinite;opacity:.5;"></div>
+        <div style="position:absolute;left:64%;width:4px;height:4px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 6s 2.5s infinite;opacity:.65;"></div>
+        <div style="position:absolute;left:71%;width:2px;height:2px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 4.5s 1.4s infinite;opacity:.45;"></div>
+        <div style="position:absolute;left:78%;width:3px;height:3px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 5.5s .6s infinite;opacity:.6;"></div>
+        <div style="position:absolute;left:85%;width:4px;height:4px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 6.5s 1.9s infinite;opacity:.5;"></div>
+        <div style="position:absolute;left:91%;width:2px;height:2px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 4s 2.8s infinite;opacity:.7;"></div>
+        <div style="position:absolute;left:6%;width:2px;height:2px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 4.2s 3s infinite;opacity:.4;"></div>
+        <div style="position:absolute;left:15%;width:4px;height:4px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 7.2s 2.1s infinite;opacity:.28;"></div>
+        <div style="position:absolute;left:29%;width:2px;height:2px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 5s .4s infinite;opacity:.58;"></div>
+        <div style="position:absolute;left:52%;width:3px;height:3px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 6.1s 1.5s infinite;opacity:.5;"></div>
+        <div style="position:absolute;left:74%;width:2px;height:2px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 4.6s 2.2s infinite;opacity:.7;"></div>
+        <div style="position:absolute;left:88%;width:3px;height:3px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 5.5s .7s infinite;opacity:.42;"></div>
+        <div style="position:absolute;left:96%;width:3px;height:3px;background:#c9a96e;border-radius:50%;bottom:-6px;animation:floatUp 5.2s 1.1s infinite;opacity:.55;"></div>
+      </div>
+
+      <!-- Hero -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:88px 28px 44px; text-align:center; position:relative; z-index:1; animation:fadeSlideUp .9s ease both;">
+
+        <!-- Badge primer año -->
+        <div style="display:inline-flex; align-items:center; gap:9px; background:rgba(201,169,110,0.1); border:1px solid rgba(201,169,110,0.28); border-radius:100px; padding:9px 22px; margin-bottom:38px;">
+          <span style="font-size:14px;">✨</span>
+          <span style="color:#c9a96e; font-size:12px; font-weight:500; letter-spacing:2px; text-transform:uppercase; font-family:'Inter',sans-serif;">Primer año</span>
+          <span style="font-size:14px;">✨</span>
+        </div>
+
+        <!-- Título -->
+        <h1 style="font-family:'Playfair Display',serif; font-size:54px; font-weight:700; color:#ffffff; margin:0 0 18px; line-height:1.0; letter-spacing:-1.5px; text-wrap:balance;">Sebastián<br>cumple 1</h1>
+
+        <!-- Subtítulo -->
+        <p style="color:rgba(201,169,110,0.75); font-size:17px; font-style:italic; font-weight:300; margin:0 0 34px; line-height:1.4; letter-spacing:0.2px;">Un año de amor, risas y magia</p>
+
+        <!-- Pill de fecha -->
+        <div style="display:inline-flex; align-items:center; background:rgba(201,169,110,0.07); border:1.5px solid rgba(201,169,110,0.32); border-radius:100px; padding:13px 30px;">
+          <span style="color:#c9a96e; font-family:'Playfair Display',serif; font-size:16px; letter-spacing:4.5px; font-weight:500;">22 · Junio · 2026</span>
+        </div>
+      </div>
+
+      <!-- Card inferior -->
+      <div style="background:#faf9f7; border-radius:28px 28px 0 0; padding:0 24px 52px; box-shadow:0 -28px 60px rgba(0,0,0,0.45); position:relative; z-index:1;">
+        <div style="width:32px; height:4px; background:#e0dbd5; border-radius:2px; margin:18px auto 26px;"></div>
+        <p style="color:#7a7570; font-size:14px; line-height:1.7; margin:0 0 26px; text-align:center;">Comparte un deseo especial para Sebastián y revive los momentos más mágicos de su primer año de vida.</p>
+        <button onClick="{{ goToForm }}" style="width:100%; padding:17px; background:#1a0a2e; color:white; border:none; border-radius:14px; font-size:16px; font-weight:600; cursor:pointer; margin-bottom:12px; font-family:'Inter',sans-serif; letter-spacing:0.1px;" style-hover="background:#2d1550;" style-active="transform:scale(.985);">Dejar mi deseo</button>
+        <button onClick="{{ goToAlbum }}" style="width:100%; padding:17px; background:transparent; color:#1a0a2e; border:1.5px solid rgba(26,10,46,0.18); border-radius:14px; font-size:16px; font-weight:500; cursor:pointer; font-family:'Inter',sans-serif;" style-hover="background:rgba(26,10,46,0.04);">Ver el álbum</button>
+      </div>
+
+    </div>
+  </sc-if>
+
+  <!-- ════════════════ FORMULARIO ════════════════ -->
+  <sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh; background:#f8f7f5; display:flex; flex-direction:column;">
+
+      <!-- Header oscuro -->
+      <div style="background:#1a0a2e; padding:20px 20px 30px; flex-shrink:0;">
+        <button onClick="{{ goToWelcome }}" style="display:inline-flex; align-items:center; gap:5px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.6); border-radius:10px; padding:8px 14px; font-size:13px; font-family:'Inter',sans-serif; cursor:pointer; margin-bottom:24px;" style-hover="background:rgba(255,255,255,0.12);">← Volver</button>
+        <h2 style="font-family:'Playfair Display',serif; font-size:30px; font-weight:700; color:white; margin:0; line-height:1.18;">Tu deseo para<br>Sebastián ✨</h2>
+      </div>
+
+      <!-- Cuerpo del formulario -->
+      <div style="flex:1; padding:28px 20px 52px; overflow-y:auto;">
+
+        <!-- Nombre -->
+        <div style="margin-bottom:22px;">
+          <label style="display:block; font-size:11px; font-weight:600; color:#4a4643; margin-bottom:9px; letter-spacing:1.1px; text-transform:uppercase;">Tu nombre</label>
+          <input type="text" value="{{ formName }}" onChange="{{ onNameChange }}" placeholder="¿Cómo te llamas?" style="width:100%; padding:15px 16px; background:white; border:1.5px solid #e5e1da; border-radius:12px; font-size:15px; font-family:'Inter',sans-serif; color:#1a1412; transition:border-color .2s,box-shadow .2s;">
+        </div>
+
+        <!-- Deseo -->
+        <div style="margin-bottom:28px;">
+          <label style="display:block; font-size:11px; font-weight:600; color:#4a4643; margin-bottom:9px; letter-spacing:1.1px; text-transform:uppercase;">Tu deseo para Sebastián</label>
+          <textarea value="{{ formMessage }}" onChange="{{ onMessageChange }}" rows="5" placeholder="Escríbele algo especial en su primer cumpleaños..." style="width:100%; padding:15px 16px; background:white; border:1.5px solid #e5e1da; border-radius:12px; font-size:15px; font-family:'Inter',sans-serif; color:#1a1412; resize:none; line-height:1.55; transition:border-color .2s,box-shadow .2s;"></textarea>
+        </div>
+
+        <!-- Selector de emojis -->
+        <div style="margin-bottom:36px;">
+          <label style="display:block; font-size:11px; font-weight:600; color:#4a4643; margin-bottom:13px; letter-spacing:1.1px; text-transform:uppercase;">Elige un emoji</label>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px;">
+            <sc-for list="{{ emojiOptions }}" as="opt" hint-placeholder-count="8">
+              <sc-if value="{{ opt.isSelected }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ opt.onSelect }}" style="height:70px; background:#fdf7ec; border:2px solid #c9a96e; border-radius:14px; font-size:28px; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 12px rgba(201,169,110,0.22);">{{ opt.emoji }}</button>
+              </sc-if>
+              <sc-if value="{{ opt.notSelected }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ opt.onSelect }}" style="height:70px; background:white; border:1.5px solid #e5e1da; border-radius:14px; font-size:28px; cursor:pointer; display:flex; align-items:center; justify-content:center;" style-hover="border-color:#c9a96e;background:#fdf7ec;">{{ opt.emoji }}</button>
+              </sc-if>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- Botón enviar -->
+        <button onClick="{{ submitForm }}" style="width:100%; padding:17px; background:#1a0a2e; color:white; border:none; border-radius:14px; font-size:16px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; letter-spacing:0.1px;" style-hover="background:#2d1550;" style-active="transform:scale(.985);">Enviar mi deseo ✨</button>
+
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ════════════════ ÁLBUM ════════════════ -->
+  <sc-if value="{{ isAlbum }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh; background:#f8f7f5;">
+
+      <!-- Header sticky + Tabs -->
+      <div style="position:sticky; top:0; z-index:100; box-shadow:0 3px 24px rgba(0,0,0,0.18);">
+
+        <!-- Header oscuro -->
+        <div style="background:#1a0a2e; padding:18px 20px 16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <button onClick="{{ goToWelcome }}" style="display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.58); border-radius:8px; padding:7px 12px; font-size:12px; font-family:'Inter',sans-serif; cursor:pointer; flex-shrink:0;" style-hover="background:rgba(255,255,255,0.11);">← Inicio</button>
+            <span style="font-family:'Playfair Display',serif; font-size:16px; font-weight:600; color:white; flex:1; text-align:center; padding:0 8px;">Momentos de Sebastián</span>
+            <div style="width:72px; flex-shrink:0;"></div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <div style="display:inline-flex; align-items:center; gap:5px; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.18); border-radius:20px; padding:4px 11px;">
+              <div style="width:6px; height:6px; background:#22c55e; border-radius:50%; animation:pulseDot 1.5s infinite;"></div>
+              <span style="color:#4ade80; font-size:10px; font-weight:600; letter-spacing:1.2px; font-family:'Inter',sans-serif;">EN VIVO</span>
+            </div>
+            <span style="color:rgba(255,255,255,0.48); font-size:12px; font-family:'Inter',sans-serif;">{{ revealedCount }} de {{ totalCount }} recuerdos revelados</span>
+          </div>
+          <div style="background:rgba(255,255,255,0.1); border-radius:3px; height:4px; overflow:hidden;">
+            <div style="{{ progressBarStyle }}"></div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div style="background:#f8f7f5; display:flex; border-bottom:1.5px solid #e8e4df;">
+          <button onClick="{{ setTabAlbum }}" style="{{ tabAlbumStyle }}">Álbum</button>
+          <button onClick="{{ setTabDeseos }}" style="{{ tabDeseosStyle }}">Deseos</button>
+          <button onClick="{{ setTabOrganizador }}" style="{{ tabOrganizadorStyle }}">Organizador</button>
+        </div>
+
+      </div>
+
+      <!-- ─── PANTALLA REVEAL (inline) ─── -->
+      <sc-if value="{{ showRevealScreen }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#1a0a2e; min-height:72vh; padding:28px 24px 72px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; animation:fadeSlideUp .45s ease both; justify-content:center;">
+          <button onClick="{{ backFromReveal }}" style="align-self:flex-start; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.52); border-radius:8px; padding:7px 12px; font-size:12px; font-family:'Inter',sans-serif; cursor:pointer;" style-hover="background:rgba(255,255,255,0.11);">← Volver</button>
+          <div style="font-size:92px; line-height:1; animation:bounceMem 1.3s ease-in-out infinite; display:block; filter:drop-shadow(0 12px 32px rgba(201,169,110,0.28));">{{ revealMemory.emoji }}</div>
+          <div style="display:flex; flex-direction:column; gap:12px; max-width:300px;">
+            <p style="color:#c9a96e; font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; margin:0; font-family:'Inter',sans-serif;">¡Nuevo recuerdo revelado!</p>
+            <h3 style="font-family:'Playfair Display',serif; font-size:30px; font-weight:700; color:white; margin:0; line-height:1.1;">{{ revealMemory.title }}</h3>
+            <p style="color:rgba(255,255,255,0.48); font-size:15px; line-height:1.6; margin:0; font-family:'Inter',sans-serif;">{{ revealMemory.displayDesc }}</p>
+          </div>
+          <button onClick="{{ confirmReveal }}" style="width:100%; padding:18px; background:#c9a96e; color:#1a0a2e; border:none; border-radius:14px; font-size:16px; font-weight:700; cursor:pointer; font-family:'Inter',sans-serif; letter-spacing:0.1px; box-shadow:0 6px 24px rgba(201,169,110,0.38);" style-hover="background:#dbb87d;" style-active="transform:scale(.98);">Ver el recuerdo ✨</button>
+        </div>
+      </sc-if>
+
+      <!-- ─── CONTENIDO DE TABS ─── -->
+      <sc-if value="{{ showTabContent }}" hint-placeholder-val="{{ true }}">
+
+        <!-- TAB: ÁLBUM -->
+        <sc-if value="{{ isAlbumTab }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:20px 20px 64px;">
+
+            <sc-for list="{{ memories }}" as="memory" hint-placeholder-count="3">
+
+              <!-- Revelado -->
+              <sc-if value="{{ memory.isRevealed }}" hint-placeholder-val="{{ false }}">
+                <div style="background:white; border-radius:20px; overflow:hidden; box-shadow:0 2px 18px rgba(0,0,0,0.07); margin-bottom:16px;">
+                  <div style="{{ memory.bannerStyle }}">
+                    <span style="font-size:66px; line-height:1; display:block;">{{ memory.emoji }}</span>
+                    <div style="display:inline-flex; align-items:center; gap:4px; background:rgba(21,128,61,0.09); border:1px solid rgba(21,128,61,0.16); border-radius:100px; padding:4px 13px;">
+                      <span style="color:#15803d; font-size:11px; font-weight:600; font-family:'Inter',sans-serif;">✅ Revelado</span>
+                    </div>
+                  </div>
+                  <div style="padding:18px 20px 22px;">
+                    <h3 style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#1a1412; margin:0 0 9px; line-height:1.2;">{{ memory.title }}</h3>
+                    <p style="color:#7a7570; font-size:14px; line-height:1.58; margin:0 0 12px; font-family:'Inter',sans-serif;">{{ memory.displayDesc }}</p>
+                    <sc-if value="{{ memory.showAuthor }}" hint-placeholder-val="{{ false }}">
+                      <span style="color:#b8b2ad; font-size:12px; font-weight:500; font-family:'Inter',sans-serif; letter-spacing:0.1px;">Por {{ memory.author }}</span>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- Bloqueado regular -->
+              <sc-if value="{{ memory.isRegularLocked }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#f3f1ee; border-radius:20px; margin-bottom:16px; overflow:hidden;">
+                  <div style="padding:34px 20px 26px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center;">
+                    <div style="width:56px; height:56px; background:rgba(0,0,0,0.07); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px;">🔒</div>
+                    <h3 style="font-family:'Playfair Display',serif; font-size:19px; font-weight:600; color:#4a4643; margin:0; line-height:1.25;">{{ memory.title }}</h3>
+                    <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(0,0,0,0.05); border-radius:100px; padding:7px 17px;">
+                      <span style="font-size:13px;">⏰</span>
+                      <span style="color:#7a7570; font-size:13px; font-weight:500; font-family:'Inter',sans-serif;">Se revela a las {{ memory.unlockTime }}</span>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <!-- Final especial -->
+              <sc-if value="{{ memory.isSpecialLocked }}" hint-placeholder-val="{{ false }}">
+                <div style="background:linear-gradient(135deg,#fff5f6 0%,#fff0f1 100%); border-radius:20px; margin-bottom:16px; overflow:hidden; border:1px solid rgba(244,63,94,0.1);">
+                  <div style="padding:38px 20px 30px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center;">
+                    <span style="font-size:58px; line-height:1; display:block;">📸</span>
+                    <div style="display:inline-flex; align-items:center; background:rgba(225,29,72,0.07); border:1px solid rgba(225,29,72,0.13); border-radius:100px; padding:5px 17px;">
+                      <span style="color:#e11d48; font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; font-family:'Inter',sans-serif;">🌟 Final Especial</span>
+                    </div>
+                    <h3 style="font-family:'Playfair Display',serif; font-size:20px; font-weight:600; color:#4a3040; margin:0;">{{ memory.title }}</h3>
+                    <p style="color:#9b7d7d; font-size:13px; margin:0; font-family:'Inter',sans-serif;">El gran final del día</p>
+                  </div>
+                </div>
+              </sc-if>
+
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- TAB: DESEOS -->
+        <sc-if value="{{ isDeseosTab }}" hint-placeholder-val="{{ false }}">
+
+          <sc-if value="{{ noWishes }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:76px 32px; text-align:center; gap:16px;">
+              <div style="font-size:58px; line-height:1;">💌</div>
+              <h3 style="font-family:'Playfair Display',serif; font-size:23px; color:#4a4643; margin:0;">Aún no hay deseos</h3>
+              <p style="color:#9b9590; font-size:14px; margin:0; line-height:1.6; max-width:255px; font-family:'Inter',sans-serif;">¡Sé el primero en dejar un deseo especial para Sebastián!</p>
+              <button onClick="{{ goToForm }}" style="background:#1a0a2e; color:white; border:none; border-radius:12px; padding:14px 30px; font-size:15px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; margin-top:6px;" style-hover="background:#2d1550;">Dejar mi deseo</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ hasWishes }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:20px 20px 64px;">
+              <sc-for list="{{ wishes }}" as="wish" hint-placeholder-count="2">
+                <div style="background:white; border-radius:16px; padding:20px 20px 22px; margin-bottom:12px; box-shadow:0 2px 14px rgba(0,0,0,0.06);">
+                  <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                    <span style="font-size:30px; line-height:1;">{{ wish.emoji }}</span>
+                    <span style="font-weight:600; color:#1a1412; font-size:15px; font-family:'Inter',sans-serif;">{{ wish.name }}</span>
+                  </div>
+                  <p style="color:#7a7570; font-size:14px; line-height:1.65; margin:0; font-style:italic; font-family:'Inter',sans-serif;">"{{ wish.message }}"</p>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+        </sc-if>
+
+        <!-- TAB: ORGANIZADOR -->
+        <sc-if value="{{ isOrganizadorTab }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:24px 20px 64px;">
+            <div style="margin-bottom:22px;">
+              <h3 style="font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#1a1412; margin:0 0 4px;">Panel del organizador</h3>
+              <p style="color:#9b9590; font-size:13px; margin:0; font-family:'Inter',sans-serif;">Controla cuándo se revela cada recuerdo</p>
+            </div>
+            <sc-for list="{{ memories }}" as="memory" hint-placeholder-count="6">
+              <div style="background:white; border-radius:14px; padding:14px 16px; margin-bottom:10px; display:flex; align-items:center; gap:12px; box-shadow:0 1px 8px rgba(0,0,0,0.05);">
+                <span style="font-size:28px; flex-shrink:0; line-height:1;">{{ memory.emoji }}</span>
+                <div style="flex:1; min-width:0;">
+                  <p style="font-weight:600; color:#1a1412; margin:0 0 2px; font-size:14px; font-family:'Inter',sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ memory.title }}</p>
+                  <p style="color:#a09b95; margin:0; font-size:12px; font-family:'Inter',sans-serif;">{{ memory.statusText }}</p>
+                </div>
+                <sc-if value="{{ memory.isRevealed }}" hint-placeholder-val="{{ false }}">
+                  <button disabled style="background:#f0fdf4; color:#22c55e; border:1px solid rgba(34,197,94,0.2); border-radius:10px; padding:8px 12px; font-size:11px; font-weight:600; font-family:'Inter',sans-serif; cursor:not-allowed; flex-shrink:0; white-space:nowrap;">✅ Revelado</button>
+                </sc-if>
+                <sc-if value="{{ memory.canReveal }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ memory.onReveal }}" style="background:#1a0a2e; color:#c9a96e; border:none; border-radius:10px; padding:9px 15px; font-size:12px; font-weight:600; font-family:'Inter',sans-serif; cursor:pointer; flex-shrink:0; white-space:nowrap;" style-hover="background:#2d1550;">Revelar</button>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+      </sc-if>
+
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 390, &quot;height&quot;: 844}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'welcome',
+    albumTab: 'album',
+    selectedEmoji: '🎈',
+    formName: '',
+    formMessage: '',
+    wishes: [],
+    showReveal: false,
+    revealIndex: null,
+    memories: [
+      {
+        title: 'La primera sonrisa',
+        emoji: '😊',
+        desc: 'El instante en que Sebastián cambió el mundo entero con su sonrisa.',
+        author: 'Mamá',
+        revealed: true,
+        unlockTime: null,
+        isSpecial: false,
+        bg: '#fef9ee',
+      },
+      {
+        title: 'Sus primeros pasos',
+        emoji: '👣',
+        desc: 'Ocho meses de esfuerzo resumidos en un momento de pura magia.',
+        author: 'Papá',
+        revealed: true,
+        unlockTime: null,
+        isSpecial: false,
+        bg: '#eff6ff',
+      },
+      {
+        title: 'El primer "mamá"',
+        emoji: '💬',
+        desc: 'La palabra más bonita del mundo, pronunciada por primera vez.',
+        author: null,
+        revealed: false,
+        unlockTime: '15:00',
+        isSpecial: false,
+        bg: '#f0fdf4',
+      },
+      {
+        title: 'La primera aventura',
+        emoji: '🌟',
+        desc: 'Un día lleno de descubrimientos y asombro infinito.',
+        author: null,
+        revealed: false,
+        unlockTime: '16:30',
+        isSpecial: false,
+        bg: '#fefce8',
+      },
+      {
+        title: 'El abrazo más largo',
+        emoji: '🤗',
+        desc: 'Ese abrazo que ninguno de los dos quería soltar jamás.',
+        author: null,
+        revealed: false,
+        unlockTime: '18:00',
+        isSpecial: false,
+        bg: '#fdf4ff',
+      },
+      {
+        title: 'La foto del momento',
+        emoji: '📸',
+        desc: 'El gran final de un día perfecto e irrepetible.',
+        author: null,
+        revealed: false,
+        unlockTime: null,
+        isSpecial: true,
+        bg: '#fff1f2',
+      },
+    ],
+  };
+
+  componentDidMount() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('momentos_seb_v1') || 'null');
+      if (saved) {
+        this.setState(s => ({
+          memories: s.memories.map((m, i) =>
+            saved.revealed && saved.revealed[i] !== undefined
+              ? { ...m, revealed: saved.revealed[i] }
+              : m
+          ),
+          wishes: saved.wishes || [],
+        }));
+      }
+    } catch (e) {}
+  }
+
+  componentDidUpdate() {
+    try {
+      localStorage.setItem('momentos_seb_v1', JSON.stringify({
+        revealed: this.state.memories.map(m => m.revealed),
+        wishes: this.state.wishes,
+      }));
+    } catch (e) {}
+  }
+
+  renderVals() {
+    const {
+      screen, albumTab, memories, wishes,
+      selectedEmoji, formName, formMessage,
+      showReveal, revealIndex,
+    } = this.state;
+
+    const revealedCount = memories.filter(m => m.revealed).length;
+    const totalCount = memories.length;
+
+    const mappedMemories = memories.map((m, i) => ({
+      ...m,
+      isRevealed: m.revealed,
+      isSpecialLocked: !m.revealed && m.isSpecial,
+      isRegularLocked: !m.revealed && !m.isSpecial,
+      canReveal: !m.revealed,
+      showAuthor: !!m.author,
+      displayDesc: m.desc || 'Este recuerdo especial acaba de ser revelado con todo el amor del mundo.',
+      bannerStyle: {
+        background: m.bg,
+        padding: '30px 20px',
+        textAlign: 'center',
+        minHeight: '126px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '9px',
+      },
+      statusText: m.revealed
+        ? 'Revelado ✅'
+        : (m.isSpecial
+            ? 'Gran final 🌟'
+            : (m.unlockTime ? `Programado a las ${m.unlockTime}` : 'Pendiente')),
+      onReveal: () => {
+        if (!m.revealed) this.setState({ showReveal: true, revealIndex: i });
+      },
+    }));
+
+    const revealMem = (revealIndex !== null && revealIndex >= 0 && revealIndex < mappedMemories.length)
+      ? mappedMemories[revealIndex]
+      : { emoji: '✨', title: 'Recuerdo especial', displayDesc: 'Un momento mágico te espera...' };
+
+    const mkTabStyle = (tab) => ({
+      flex: 1,
+      padding: '13px 0',
+      border: 'none',
+      background: 'transparent',
+      fontFamily: "'Inter', sans-serif",
+      fontSize: '13px',
+      fontWeight: albumTab === tab ? '600' : '400',
+      cursor: 'pointer',
+      borderBottom: `2px solid ${albumTab === tab ? '#c9a96e' : 'transparent'}`,
+      color: albumTab === tab ? '#1a0a2e' : '#a09b95',
+      letterSpacing: '0.1px',
+      transition: 'color .2s, border-color .2s',
+    });
+
+    return {
+      // Pantallas
+      isWelcome: screen === 'welcome',
+      isForm: screen === 'form',
+      isAlbum: screen === 'album',
+      goToForm: () => this.setState({ screen: 'form' }),
+      goToAlbum: () => this.setState({ screen: 'album', albumTab: 'album' }),
+      goToWelcome: () => this.setState({ screen: 'welcome' }),
+
+      // Tabs del álbum
+      isAlbumTab: albumTab === 'album',
+      isDeseosTab: albumTab === 'deseos',
+      isOrganizadorTab: albumTab === 'organizador',
+      setTabAlbum: () => this.setState({ albumTab: 'album' }),
+      setTabDeseos: () => this.setState({ albumTab: 'deseos' }),
+      setTabOrganizador: () => this.setState({ albumTab: 'organizador' }),
+      tabAlbumStyle: mkTabStyle('album'),
+      tabDeseosStyle: mkTabStyle('deseos'),
+      tabOrganizadorStyle: mkTabStyle('organizador'),
+
+      // Header del álbum
+      revealedCount,
+      totalCount,
+      progressBarStyle: {
+        height: '100%',
+        width: `${(revealedCount / totalCount) * 100}%`,
+        background: 'linear-gradient(90deg, #c9a96e 0%, #e8c97a 100%)',
+        borderRadius: '3px',
+        transition: 'width 0.7s cubic-bezier(.34,1.56,.64,1)',
+      },
+
+      // Recuerdos
+      memories: mappedMemories,
+
+      // Deseos
+      wishes,
+      hasWishes: wishes.length > 0,
+      noWishes: wishes.length === 0,
+
+      // Formulario
+      selectedEmoji,
+      formName,
+      formMessage,
+      onNameChange: (e) => this.setState({ formName: e.target.value }),
+      onMessageChange: (e) => this.setState({ formMessage: e.target.value }),
+      emojiOptions: ['🎈', '⭐', '🌟', '🎂', '💛', '🦋', '🌈', '🍀'].map(e => ({
+        emoji: e,
+        isSelected: e === selectedEmoji,
+        notSelected: e !== selectedEmoji,
+        onSelect: () => this.setState({ selectedEmoji: e }),
+      })),
+      submitForm: () => {
+        if (formName.trim() && formMessage.trim()) {
+          this.setState(s => ({
+            wishes: [...s.wishes, {
+              id: Date.now(),
+              name: s.formName.trim(),
+              message: s.formMessage.trim(),
+              emoji: s.selectedEmoji,
+            }],
+            screen: 'album',
+            albumTab: 'deseos',
+            formName: '',
+            formMessage: '',
+          }));
+        }
+      },
+
+      // Reveal
+      showRevealScreen: showReveal,
+      showTabContent: !showReveal,
+      revealMemory: revealMem,
+      confirmReveal: () => {
+        const idx = this.state.revealIndex;
+        if (idx !== null) {
+          this.setState(s => ({
+            memories: s.memories.map((m, i) =>
+              i === idx ? { ...m, revealed: true } : m
+            ),
+            showReveal: false,
+            revealIndex: null,
+            albumTab: 'album',
+          }));
+        }
+      },
+      backFromReveal: () => this.setState({ showReveal: false, revealIndex: null }),
+    };
+  }
+}
+</script>
+</body>
+</html>
