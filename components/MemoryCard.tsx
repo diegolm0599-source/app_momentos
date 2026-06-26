@@ -68,7 +68,9 @@ function LockedRegularCard({ memory }: { memory: Memory }) {
         <div className="inline-flex items-center gap-[6px] rounded-pill bg-[rgba(0,0,0,0.05)] px-[17px] py-[7px]">
           <span className="text-[13px]">⏰</span>
           <span className="text-[13px] font-medium text-text-secondary">
-            Se revela a las {memory.unlock_time}
+            {memory.unlock_time
+              ? `Se revela a las ${memory.unlock_time}`
+              : "Aún sin revelar"}
           </span>
         </div>
       </div>
